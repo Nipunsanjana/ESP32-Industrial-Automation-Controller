@@ -1,0 +1,17 @@
+# Local IDE / build files
+.vscode/
+.idea/
+build/
+*.o
+*.elf
+*.bin
+*.hex
+controller_logic_test
+controller_logic_test.exe
+.DS_Store
+Thumbs.db
+# Never commit local credentials
+.env
+.env.*
+*.pem
+*.key
