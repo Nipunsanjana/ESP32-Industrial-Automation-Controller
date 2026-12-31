@@ -73,10 +73,6 @@ The OpenPLC Simulator demonstration implements conveyor/workstation selection, r
 
 *Figure 2 — Observed user-created Ladder Diagram.*
 
-![Live OpenPLC simulation showing workstation and delayed relay commands](assets/ladder-simulation.png)
-
-*Figure 3 — Simulated part-detected state: workstation, status and delayed relay outputs are ON.*
-
 [View the PLC variable declarations](assets/plc-variables.png).
 
 The OpenPLC screenshots are software simulation evidence, not bench measurements. The Ladder Diagram project source can be added separately when exported from the editor. ESP32 PLC target installation, runtime deployment, raw-input polarity normalization, and OLED/temperature integration are pending. The Arduino sketch does not execute Ladder Diagram programs.
@@ -87,7 +83,7 @@ A standalone SCADA/HMI-style dashboard demonstrates how the controller could mon
 
 ![Animated conveyor and workstation SCADA dashboard with the delayed station relay energized](assets/scada-dashboard.webp)
 
-*Figure 4 — Browser simulation paused in the part-detected state. The workstation command and delayed relay are active, while the conveyor command is OFF. This is simulated evidence, not data from the physical ESP32.*
+*Figure 3 — Browser simulation paused in the part-detected state. The workstation command and delayed relay are active, while the conveyor command is OFF. This is simulated evidence, not data from the physical ESP32.*
 
 ### Functional prototype
 
