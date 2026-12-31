@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="ESP32 industrial automation controller — simulated control and monitoring dashboard."><title>ESP32 Industrial Automation | Control Station</title>
+<style>
+:root{--bg:#101820;--side:#131e28;--panel:#172430;--panel2:#1b2c39;--line:#2b3d4b;--text:#f0f5f7;--muted:#98adba;--teal:#41d2b3;--blue:#66b7ec;--amber:#e9b666;--red:#f18686;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--font:Inter,Segoe UI,Arial,sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 var(--font);font-variant-numeric:tabular-nums}button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);border-radius:5px;background:var(--panel2);padding:8px 12px}button:hover{border-color:var(--teal)}button:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offset:3px}button:disabled{opacity:.45;cursor:default}a{color:inherit;text-decoration:none}h1,h2,h3,p{margin:0}h1{font-size:27px;letter-spacing:-.7px;line-height:1.22}h2{font-size:16px;font-weight:650;letter-spacing:.1px}h3{font-size:14px;font-weight:650}small{font-size:12px}svg{display:block} .shell{display:grid;grid-template-columns:218px 1fr;min-height:100vh}.sidebar{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:24px 15px 16px;background:var(--side);border-right:1px solid var(--line)}.brand{display:flex;align-items:center;gap:10px;margin:0 5px 33px}.brand-icon{display:grid;place-items:center;width:39px;height:39px;border:1px solid #3f826f;background:#183b39;border-radius:8px;color:var(--teal);flex-shrink:0}.brand strong{font-size:17px;letter-spacing:.1px}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:1px}.nav-label{color:#718a9b;font-size:11px;font-weight:700;letter-spacing:1.5px;margin:0 10px 10px}.nav{display:flex;flex-direction:column;gap:5px}.nav a,.nav button{display:flex;align-items:center;gap:11px;text-align:left;padding:11px 12px;background:none;border:1px solid transparent;border-radius:6px;color:#a9bbc7;font-weight:550;font-size:14px}.nav a:hover,.nav button:hover{background:#1c2a36;color:white}.nav .active{background:#203b3e;border-color:#355b57;color:#8fe5cf}.svg-icon{width:18px;height:18px;flex-shrink:0;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}.side-bottom{margin-top:auto}.device-box{background:#172733;border:1px solid var(--line);border-radius:7px;padding:13px;margin-bottom:14px}.device-box .device-head{display:flex;align-items:center;gap:8px;color:#dce7eb;font-weight:650;margin-bottom:10px}.device-box .kv{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:12px;padding:4px 0}.device-box .kv b{font-weight:550;color:#c6d6df}.side-foot{font-size:11px;color:#77909f;padding-left:5px}.topbar{height:63px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;background:#121d27;gap:14px}.crumb{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:13px}.crumb strong{color:#dce7eb;font-weight:550}.top-right{display:flex;align-items:center;gap:12px;font-size:12px}.dot{width:8px;height:8px;display:inline-block;border-radius:50%;background:#6e8798;flex-shrink:0}.dot.teal{background:var(--teal);box-shadow:0 0 7px #41d2b34d}.dot.amber{background:var(--amber)}.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid #3a5360;color:#b1c7d4;background:#203442;padding:4px 8px;border-radius:4px;font-size:11px;font-weight:650;letter-spacing:.45px;white-space:nowrap}.pill.sim{color:#f7dca9;border-color:#685334;background:#352d23}.main{max-width:1580px;margin:auto;padding:24px 28px 20px}.heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:19px}.sub{color:var(--muted);margin-top:6px;font-size:13px}.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.primary{background:#244b46;border-color:#3a7d70;color:#a0eedb}.actions button{display:flex;align-items:center;gap:7px;white-space:nowrap;padding:8px 11px}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:15px}.metric{background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:13px 16px 11px;min-width:0}.metric-head{display:flex;align-items:center;justify-content:space-between;color:#aec1cd;font-size:13px;font-weight:550}.metric-head .svg-icon{width:18px;height:18px;color:#7495a7}.metric-value{font-size:27px;letter-spacing:-.55px;font-weight:650;margin:2px 0 0;line-height:1.35}.metric-value small{font-size:13px;font-weight:500;color:var(--muted);letter-spacing:0}.metric-desc{color:#89a0ae;font-size:12px;display:flex;align-items:center;gap:6px}.accent{color:var(--teal)}.warning{color:var(--amber)}.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,1fr);gap:14px;align-items:start}.column{min-width:0;display:flex;flex-direction:column;gap:14px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:7px;overflow:hidden}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;border-bottom:1px solid var(--line)}.panel-head .small-label{color:#9db1be;font-size:11px;letter-spacing:.35px;white-space:nowrap}.panel-content{padding:13px 16px}.io-head,.io-row{display:grid;grid-template-columns:68px minmax(110px,1fr) 91px 75px;align-items:center;gap:10px}.io-head{font-size:11px;letter-spacing:.55px;color:#819aa9;padding:0 0 7px;text-transform:uppercase;font-weight:650}.io-section{display:flex;align-items:center;gap:9px;color:#b2c7d3;font-size:12px;letter-spacing:.7px;font-weight:650;padding:6px 0}.io-section:after{content:'';height:1px;background:#2b3d4b;flex:1}.io-row{min-height:38px;border-bottom:1px solid #253642}.io-row:last-child{border-bottom:0}.channel{font:12px var(--mono);color:#80b8dc;font-weight:600}.signal-name{font-weight:550;color:#e1ecef;font-size:13px;overflow-wrap:anywhere}.desc{color:var(--muted);font-size:11px;font-weight:400}.state{display:inline-flex;align-items:center;justify-content:flex-start;gap:7px;font-size:11px;font-weight:650;letter-spacing:.4px;color:#91a7b4}.state .dot{width:7px;height:7px;background:#637987}.state.on{color:var(--teal)}.state.on .dot{background:var(--teal)}.state.alarm{color:var(--red)}.state.alarm .dot{background:var(--red)}.switch{justify-self:end;position:relative;width:40px;height:22px;background:#354652;border:1px solid #4b6070;border-radius:12px;padding:0;transition:background .18s}.switch:before{content:'';position:absolute;left:3px;top:3px;width:14px;height:14px;background:#a3b6c3;border-radius:50%;transition:transform .18s}.switch[aria-checked=true]{background:#27665b;border-color:#469b87}.switch[aria-checked=true]:before{background:#81ead2;transform:translateX(18px)}.out-type{font-size:11px;color:#829aa9;text-align:right}.panel-note{font-size:11px;color:#8ba3b1;border-top:1px solid var(--line);padding:9px 16px;background:#14212b}.sensors{display:grid;grid-template-columns:1fr 1fr;gap:12px}.sensor{background:#14222d;border:1px solid #2a404f;border-radius:6px;padding:12px;min-width:0}.sensor .name{color:#a6bbc7;font-size:12px}.sensor-value{display:flex;align-items:baseline;gap:5px;font-size:25px;font-weight:650;letter-spacing:-.8px;margin:5px 0 0}.sensor-value span{font-size:13px;color:#8ba7b6;font-weight:500;letter-spacing:0}.sensor small{display:block;color:#86a0b0;font-size:11px}.trend{height:46px;margin-top:6px;width:100%;overflow:visible}.trend path{fill:none;stroke:var(--teal);stroke-width:1.5;vector-effect:non-scaling-stroke}.trend .gridline{stroke:#29404f;stroke-width:1;stroke-dasharray:3 5}.trend .area{fill:#225047;fill-opacity:.35;stroke:none}.sensor:nth-child(2) .trend path:not(.gridline):not(.area){stroke:var(--blue)}.sensor:nth-child(2) .trend .area{fill:#254b65}.trend-caption{display:flex;justify-content:space-between;color:#7894a4;font-size:10px;margin-top:3px}.process-summary{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.process-title{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:650}.process-title .dot{width:9px;height:9px}.proc-id{font:11px var(--mono);color:#8ca4b3}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:13px}.step{position:relative;border:1px solid #3a4d5b;border-radius:5px;background:#1a2b38;color:#839aa8;padding:9px 4px;text-align:center;font-size:12px;font-weight:550}.step.active{background:#203d3e;border-color:#3d8274;color:#92e8cf}.step.complete{background:#263949;color:#a9c2d4}.timer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:12px;color:#afc2ce}.timer-head b{font:12px var(--mono);color:#d9e7ed}.rail{height:6px;border-radius:9px;background:#304453;overflow:hidden}.rail-fill{height:100%;width:0;background:var(--teal);transition:width .12s linear}.process-note{font-size:12px;color:var(--muted);margin-top:10px}.network-grid{display:grid;grid-template-columns:1fr auto;gap:9px 12px;color:#9db3c1;font-size:12px}.network-grid b{color:#cbdce5;font-weight:550;text-align:right;font-family:var(--mono);font-size:11px}.net-off{color:var(--amber)!important}.logs{display:flex;flex-direction:column;max-height:112px;overflow:auto}.log{display:grid;grid-template-columns:61px 9px 1fr;gap:8px;align-items:baseline;padding:8px 0;border-bottom:1px solid #283946;font-size:12px}.log:last-child{border:0;padding-bottom:0}.log time{font:11px var(--mono);color:#819bab}.log .dot{width:6px;height:6px;align-self:center}.log strong{font-weight:550;color:#c7d8e1}.log .log-detail{display:block;color:#879fac;font-size:11px}.footer{display:flex;justify-content:space-between;gap:12px;margin-top:17px;color:#7893a2;font-size:11px;letter-spacing:.2px}.modal{position:fixed;inset:0;background:#061017bd;display:grid;place-items:center;padding:20px;z-index:10}.modal[hidden]{display:none}.dialog{width:min(450px,100%);border:1px solid #3e5563;border-radius:10px;background:#182835;padding:20px;box-shadow:0 15px 50px #050a0e9c}.dialog-title{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:15px}.dialog p{color:#a6bcc9;margin-bottom:15px}.dialog label{display:block;color:#c0d1dc;font-size:12px;margin:12px 0 4px}.dialog input,.dialog select{width:100%;padding:10px;background:#10202c;border:1px solid #405766;border-radius:5px;color:#e3eef2;font:inherit}.dialog .actions{margin-top:18px;justify-content:flex-end}.hide-mobile{display:inline}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.presentation .sidebar{display:none}.presentation .shell{display:block}.presentation .main{max-width:1510px}.presentation .topbar{padding-left:28px}.presentation #present span{display:none}.section-focus{scroll-margin-top:15px} @media(min-width:1400px){.main{padding:26px 32px}.io-row{min-height:42px}.panel-content{padding:15px 18px}.panel-head{padding:15px 18px}.metric{padding:15px 18px}.layout{gap:16px}.column{gap:16px}.sidebar{width:218px}}@media(max-width:1120px){.shell{grid-template-columns:185px 1fr}.sidebar{padding-left:10px;padding-right:10px}.main{padding:20px 18px}.topbar{padding:0 18px}.layout{grid-template-columns:1fr}.io-row{min-height:41px}.sidebar .brand{gap:7px}.brand strong{font-size:15px}.layout .column:nth-child(2){display:grid;grid-template-columns:1fr 1fr;align-items:start}.layout .column:nth-child(2)>:first-child{grid-column:1/-1}}@media(max-width:760px){.shell{display:block}.sidebar{display:none}.topbar{height:55px;padding:0 14px}.top-right{gap:5px}.crumb{font-size:12px}.hide-mobile{display:none}.main{padding:16px 13px}.heading{align-items:flex-start;flex-direction:column;gap:12px}.metrics{grid-template-columns:1fr 1fr;gap:8px}.metric{padding:11px}.metric-value{font-size:23px}.layout .column:nth-child(2){display:flex}.io-row,.io-head{grid-template-columns:55px minmax(98px,1fr) 66px 49px;gap:6px}.io-row .out-type{font-size:9px}.panel-content{padding:12px}.panel-head{padding:12px}.metric-desc{font-size:11px}.footer{flex-direction:column}.topbar .pill{font-size:10px}.heading h1{font-size:23px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:var(--bg)}.sidebar,.actions,.switch,.top-right button{display:none!important}.shell{display:block}.main{padding:12px}.layout{grid-template-columns:1.65fr 1fr}.panel{break-inside:avoid}.topbar{padding:0 12px}.footer{margin-top:7px}}
+@media(min-width:1121px){
+.topbar{height:57px}.main{padding-top:20px}.heading{margin-bottom:15px}.metric{padding-top:11px;padding-bottom:10px}.metrics{margin-bottom:12px}
+.panel-head{padding:11px 16px}.panel-content{padding:10px 16px}.io-row{min-height:34px}.io-section{padding:5px 0;font-size:11px}.io-head{padding-bottom:5px}
+.io-row>div{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;row-gap:0}.io-row .desc{font-size:11px;line-height:1.35}.signal-name{font-size:13px}
+.sensor{padding:10px}.trend{height:35px}.sensor-value{font-size:24px}.process-summary{margin-bottom:9px}.steps{margin-bottom:10px}.step{padding:7px 4px}.process-note{margin-top:8px}
+.network-grid{gap:7px 12px}.log{padding:6px 0}.footer{margin-top:13px}
+}
+@media (min-width:1121px) and (max-width:1260px){.io-row>div{display:block}.io-row{min-height:37px}.signal-name{font-size:12px}}
+
+/* Synoptic control-cell view */
+.synoptic-wrap{border:1px solid #34515e;border-radius:7px;background:#11202b;overflow:hidden;margin:8px 0 11px}
+.synoptic{width:100%;height:auto;display:block}
+.cell-status{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid #2c4351;border-radius:5px;background:#13232e;margin:0 0 13px}
+.cell-status>div{padding:8px 9px;min-width:0;border-right:1px solid #2c4351}
+.cell-status>div:last-child{border:none}
+.cell-status .cell-label{display:block;font-size:11px;color:#98adba;white-space:nowrap}
+.cell-status strong{font-size:13px;font-weight:650;display:block;color:#9bb0bd;margin-top:2px}
+.cell-status strong.active-cell{color:#66dfc1}.cell-status strong.warning-cell{color:#efa09c}
+.pause-icon{font-size:16px;line-height:1;display:inline-flex;width:14px;justify-content:center}
+#sequence-mode{white-space:nowrap;font-size:10px}
+#process-logic .process-summary{margin-bottom:0}
+#process-logic .process-note{min-height:18px}
+#process-logic .steps{margin-bottom:11px}
+#process-logic .step{font-size:12px}
+#event-log .logs{max-height:145px}
+#sensor-monitor .trend{height:40px}
+@media(min-width:1121px){.layout{grid-template-columns:minmax(0,1.52fr) minmax(326px,1fr)}.io-row,.io-head{grid-template-columns:46px minmax(100px,1fr) 58px 46px;gap:6px}.io-row>div{display:block}.io-row{min-height:42px}.io-row .desc{font-size:11px}.io-section{padding:6px 0}.io-head span:last-child{font-size:10px}.io-row .out-type{font-size:10px}.io-column .panel-head{flex-wrap:wrap;row-gap:3px}.io-column .panel-head .small-label{font-size:10px}.actions{justify-content:flex-end}.heading .sub{max-width:640px}.process-column .panel-content{padding:12px 14px}}
+@media(min-width:1500px){.layout{grid-template-columns:minmax(0,1.55fr) minmax(360px,1fr)}.synoptic{max-height:300px}}
+@media(max-width:1120px){.layout{grid-template-columns:minmax(0,1fr)}.layout .column:nth-child(2){display:flex}.cell-status .cell-label{font-size:11px}.process-column .synoptic{max-height:360px}}
+@media(max-width:700px){.cell-status{grid-template-columns:1fr 1fr}.cell-status>div:nth-child(2){border-right:0}.cell-status>div:nth-child(-n+2){border-bottom:1px solid #2c4351}.heading .actions{gap:5px}.actions button{font-size:12px;padding:7px}.synoptic-wrap{margin-top:8px}.synoptic{min-width:500px}.synoptic-wrap{overflow-x:auto}.synoptic-wrap .synoptic{min-height:188px}#sequence-mode{font-size:9px}}
+@media(min-width:1121px){.presentation .synoptic{max-height:235px}.presentation .panel-head{padding-top:9px;padding-bottom:9px}.presentation .io-row{min-height:36px}.presentation #sensor-monitor .trend{height:33px}.presentation #process-logic .panel-content{padding:10px 13px}}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="chip" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+<symbol id="io" viewBox="0 0 24 24"><path d="M4 7h16m-16 10h16M8 3v8m8 2v8"/><circle cx="8" cy="7" r="3" fill="#172430"/><circle cx="16" cy="17" r="3" fill="#172430"/></symbol>
+<symbol id="logic" viewBox="0 0 24 24"><path d="M4 4v16M20 4v16M4 7h5m6 0h5M9 4v6m6-6v6M4 17h5m6 0h5M9 14l6 6m0-6-6 6"/></symbol>
+<symbol id="wifi" viewBox="0 0 24 24"><path d="M3 8a14 14 0 0 1 18 0M6 12a9 9 0 0 1 12 0M9 16a4.5 4.5 0 0 1 6 0"/><circle cx="12" cy="20" r="1" fill="currentColor"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8m-8 4h8m-8 4h5"/></symbol>
+<symbol id="volt" viewBox="0 0 24 24"><path d="m13 2-8 12h6l-1 8 9-12h-6z"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="m8 5 12 7-12 7z"/></symbol>
+<symbol id="icon-reset" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 3 8M3 4v7h7"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+<symbol id="activity" viewBox="0 0 24 24"><path d="M2 12h5l3-7 4 14 3-7h5"/></symbol>
+<symbol id="relay" viewBox="0 0 24 24"><rect x="4" y="12" width="6" height="8" rx="1"/><path d="M7 4v8m7-8v4l5 5m-5 7v-5m5 5v-5"/></symbol>
+</defs></svg>
+<div class="shell">
+<aside class="sidebar" aria-label="Navigation">
+<div class="brand"><div class="brand-icon"><svg class="svg-icon" style="width:24px;height:24px"><use href="#chip"/></svg></div><div><strong>ESP32 Control</strong><small>INDUSTRIAL HMI</small></div></div>
+<div class="nav-label">WORKSPACE</div><nav class="nav"><a class="active" href="#overview"><svg class="svg-icon"><use href="#grid"/></svg>Overview</a><a href="#io-monitor"><svg class="svg-icon"><use href="#io"/></svg>I/O Monitor</a><a href="#process-logic"><svg class="svg-icon"><use href="#logic"/></svg>Process Logic</a><button id="nav-network"><svg class="svg-icon"><use href="#wifi"/></svg>Network Settings</button><a href="#event-log"><svg class="svg-icon"><use href="#list"/></svg>Event Log</a></nav>
+<div class="side-bottom"><div class="device-box"><div class="device-head"><span class="dot amber"></span>Controller 01</div><div class="kv"><span>Device</span><b>ESP-WROOM-32</b></div><div class="kv"><span>Board</span><b>Rev 1.0</b></div><div class="kv"><span>Supply</span><b>24 V DC nominal</b></div><div class="kv"><span>Display</span><b>0.96″ I²C OLED</b></div><div class="kv"><span>Protocol</span><b>Not configured</b></div></div><div class="side-foot">Designed by Nipun Sanjana</div></div>
+</aside>
+<div class="page">
+<header class="topbar"><div class="crumb"><span class="hide-mobile">Control Station</span><span class="hide-mobile">/</span><strong>Controller overview</strong></div><div class="top-right"><span class="pill sim"><span class="dot amber"></span>SIMULATION MODE</span><span class="hide-mobile" style="color:#a8bac6">Hardware disconnected</span><button id="present" title="Toggle presentation view" aria-label="Toggle presentation view" style="padding:6px 8px"><svg class="svg-icon"><use href="#expand"/></svg></button></div></header>
+<main class="main" id="overview">
+<div class="heading"><div><h1>Industrial Automation Controller</h1><p class="sub">ESP32-based 24 V DC controller &nbsp;·&nbsp; Virtual industrial process cell</p></div><div class="actions"><button id="reset"><svg class="svg-icon"><use href="#icon-reset"/></svg>Reset demo</button><button id="pause-demo" title="Pause the virtual time and animation" aria-pressed="false"><span class="pause-icon" aria-hidden="true">Ⅱ</span><span id="pause-label">Pause demo</span></button><button class="primary" id="scenario"><svg class="svg-icon"><use href="#play"/></svg>Simulate cycle</button></div></div>
+<div class="metrics"><div class="metric"><div class="metric-head">Controller state<svg class="svg-icon"><use href="#activity"/></svg></div><div class="metric-value accent" id="metric-state">RUNNING</div><div class="metric-desc"><span class="dot teal" id="metric-dot"></span><span id="metric-state-desc">Logic simulation active</span></div></div><div class="metric"><div class="metric-head">Digital inputs<svg class="svg-icon"><use href="#io"/></svg></div><div class="metric-value"><span id="di-count">2</span><small> / 4 active</small></div><div class="metric-desc">Optocoupler input channels</div></div><div class="metric"><div class="metric-head">Digital outputs<svg class="svg-icon"><use href="#volt"/></svg></div><div class="metric-value"><span id="do-count">2</span><small> / 3 active</small></div><div class="metric-desc">24 V switching commands</div></div><div class="metric"><div class="metric-head">Relay outputs<svg class="svg-icon"><use href="#relay"/></svg></div><div class="metric-value"><span id="relay-count">0</span><small> / 2 active</small></div><div class="metric-desc">Station delay & inhibit alarm</div></div></div>
+<div class="layout"><div class="column process-column"><section class="panel section-focus" id="process-logic"><div class="panel-head"><h2>Conveyor &amp; Workstation</h2><span class="pill" style="color:#8fe8ce;background:#1c3838;border-color:#355e59">LADDER LOGIC</span></div><div class="panel-content"><div class="process-summary"><div class="process-title"><span class="dot teal" id="process-dot"></span><span id="process-state">Conveyor running</span></div><span class="proc-id" id="sequence-mode">MANUAL INPUTS</span></div><div class="synoptic-wrap">
+<svg id="synoptic" class="synoptic" viewBox="0 0 740 278" role="img" aria-labelledby="synoptic-title synoptic-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="synoptic-title">Animated conveyor and workstation process model</title>
+<desc id="synoptic-desc">A simulated workpiece enters a conveyor, reaches an object detection sensor and activates the station. After a two second delay, the relay commands a virtual actuator, then the workpiece is released.</desc>
+<defs>
+<pattern id="syn-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#314552" stroke-opacity=".42" stroke-width=".7"/></pattern>
+<linearGradient id="steel" x2="0" y2="1"><stop stop-color="#607787"/><stop offset=".48" stop-color="#435b6c"/><stop offset="1" stop-color="#293e4d"/></linearGradient>
+<linearGradient id="steel-dark" x2="0" y2="1"><stop stop-color="#344d5b"/><stop offset="1" stop-color="#1b303c"/></linearGradient>
+<linearGradient id="box-metal" x2="0" y2="1"><stop stop-color="#dbbb83"/><stop offset="1" stop-color="#a37c47"/></linearGradient>
+<pattern id="belt-treads" width="20" height="26" patternUnits="userSpaceOnUse"><path d="M0 0 8 26M10 0 18 26" stroke="#77909d" stroke-opacity=".55" stroke-width="1.2"/></pattern>
+<clipPath id="belt-mask"><rect x="37" y="169" width="666" height="22" rx="3"/></clipPath>
+</defs>
+<rect x="0" y="0" width="740" height="278" rx="6" fill="#11202b"/>
+<rect x="0" y="0" width="740" height="278" rx="6" fill="url(#syn-grid)"/>
+<!-- physical structure -->
+<path d="M22 249H717" stroke="#49606b" stroke-width="1.5"/>
+<g stroke="#67818c" stroke-width="1" stroke-linejoin="round">
+ <path d="M76 194h16v49H76zM211 194h16v49h-16zM519 194h16v49h-16zM657 194h16v49h-16z" fill="url(#steel-dark)"/>
+ <path d="M65 242h39v5H65zM200 242h39v5h-39zM508 242h39v5h-39zM646 242h39v5h-39z" fill="#46606e"/>
+ <path d="M82 204l134 32m5-31L82 235M525 205l139 30m0-30-139 30" fill="none" stroke="#3e5969" stroke-width="3"/>
+ <rect x="30" y="184" width="681" height="20" rx="4" fill="url(#steel)"/>
+ <rect x="37" y="166" width="666" height="27" rx="4" fill="#253e48"/>
+ <rect x="39" y="169" width="662" height="21" rx="3" fill="#24404b" stroke="#6a8188"/>
+</g>
+<g clip-path="url(#belt-mask)"><rect id="belt-motion" x="17" y="169" width="706" height="22" fill="url(#belt-treads)"/></g>
+<path id="belt-active-line" d="M41 167H699" stroke="#41d2b3" stroke-width="2" />
+<g stroke="#889da8" fill="#243947" stroke-width="1.2">
+ <circle cx="42" cy="194" r="8"/><circle cx="699" cy="194" r="8"/>
+ <circle cx="114" cy="194" r="5"/><circle cx="187" cy="194" r="5"/><circle cx="260" cy="194" r="5"/><circle cx="333" cy="194" r="5"/><circle cx="406" cy="194" r="5"/><circle cx="479" cy="194" r="5"/><circle cx="552" cy="194" r="5"/><circle cx="625" cy="194" r="5"/>
+</g>
+<g id="motor">
+ <rect x="128" y="207" width="64" height="32" rx="5" fill="url(#steel)" stroke="#78919f"/>
+ <path d="M138 211v24m10-24v24m10-24v24m10-24v24" stroke="#263e4b" stroke-width="2"/>
+ <path d="M192 214h10v18h-10" fill="#48616e" stroke="#78919f"/>
+ <circle cx="122" cy="223" r="19" fill="#152a35" stroke="#647e8b" stroke-width="2"/>
+ <g id="motor-rotor"><circle cx="122" cy="223" r="12" fill="#304c5b" stroke="#7d95a1"/><path d="M122 212v22m-11-11h22m-19-8 16 16m0-16-16 16" stroke="#8dabb4" stroke-width="1.5"/><circle cx="122" cy="223" r="3" fill="#b4c6cc"/></g>
+ <circle id="motor-lamp" cx="181" cy="214" r="3.5" fill="#41d2b3"/>
+</g>
+<!-- workcell gantry and guarded actuator -->
+<g stroke="#77919e" stroke-width="1.2">
+ <path d="M355 73h19v91h-19zM515 73h19v91h-19z" fill="url(#steel)"/>
+ <path d="M348 55h193v20H348z" fill="url(#steel)" rx="4"/>
+ <path d="M348 76h193m-171-1v89m156-89v89" stroke="#9eb1b8" opacity=".5"/>
+ <path d="M367 88h155v72H367z" fill="#1c3440" fill-opacity=".62" stroke="#577481" stroke-dasharray="5 4"/>
+ <path d="M352 160h25v6h-25zM512 160h25v6h-25z" fill="#445d6c"/>
+ <rect id="station-housing" x="409" y="77" width="71" height="34" rx="8" fill="url(#steel)" stroke="#92a9b6" stroke-width="1.4"/>
+ <path d="M419 83v22m10-22v22m10-22v22m10-22v22m10-22v22m10-22v22" stroke="#b3c0c7" stroke-opacity=".35"/>
+ <rect x="430" y="109" width="29" height="8" rx="2" fill="#718893"/>
+ <rect x="441" y="113" width="7" height="18" rx="2" fill="#839ba7" stroke="#ccd6da"/>
+</g>
+<g id="actuator-head">
+ <rect x="438" y="112" width="13" height="15" rx="2" fill="#a9b8bf" stroke="#d0dcdf"/>
+ <rect id="press-head" x="418" y="125" width="53" height="7" rx="3" fill="#73929f" stroke="#b4c7cd" stroke-width="1.2"/>
+</g>
+<!-- part detection sensor -->
+<g id="part-detector">
+ <path d="M376 132h16v29h-16z" fill="#324b59" stroke="#76939f"/>
+ <rect x="371" y="130" width="24" height="13" rx="3" fill="#3d5967" stroke="#90a7b4"/>
+ <circle id="sensor-lamp" cx="389" cy="136.5" r="3" fill="#72909e"/>
+ <path id="sensor-beam" d="M395 137H416" stroke="#6c8794" stroke-dasharray="3 3" stroke-width="1.6"/>
+</g>
+<!-- small status tower -->
+<g>
+ <rect x="540" y="86" width="5" height="79" fill="#5b7484"/>
+ <rect x="533" y="59" width="19" height="46" rx="4" fill="#152732" stroke="#5a7683"/>
+ <rect id="tower-red" x="536" y="63" width="13" height="11" rx="2" fill="#543c40"/>
+ <rect id="tower-amber" x="536" y="77" width="13" height="11" rx="2" fill="#524c3b"/>
+ <rect id="tower-green" x="536" y="91" width="13" height="11" rx="2" fill="#41d2b3"/>
+</g>
+<!-- moving workpiece (coordinate = center of package) -->
+<g id="workpiece" transform="translate(68 0)">
+ <path d="M-25 145 0 135 29 145 4 154z" fill="#e2c18c" stroke="#f0d3a4" stroke-width="1"/>
+ <path d="M-25 145 4 154 4 166-25 157z" fill="#b58b50" stroke="#d9b57f"/>
+ <path d="M4 154 29 145 29 157 4 166z" fill="url(#box-metal)" stroke="#d9b57f"/>
+ <path d="M-1 135 11 139-14 148-19 146z" fill="#f2d6a4" opacity=".7"/>
+ <rect id="workpiece-mark" x="12" y="151" width="9" height="4" rx="1" fill="#59492e"/>
+</g>
+<!-- engineering labels + signal callouts -->
+<g font-family="Inter,Segoe UI,Arial,sans-serif">
+ <text x="35" y="24" font-size="12" fill="#8da6b5" font-weight="650" letter-spacing="1.4">INFEED</text>
+ <text x="350" y="24" font-size="12" fill="#8da6b5" font-weight="650" letter-spacing="1.4">PROCESSING STATION</text>
+ <text x="619" y="24" font-size="12" fill="#8da6b5" font-weight="650" letter-spacing="1.4">OUTFEED</text>
+ <path d="M36 32H174M350 32H541M618 32H705" stroke="#3f5664"/>
+ <rect x="35" y="45" width="168" height="39" rx="5" fill="#1b2f3b" stroke="#405d6a"/>
+ <text x="47" y="60" font-size="11" fill="#91a9b7">CONVEYOR COMMAND · DO1</text>
+ <circle id="syn-drive-dot" cx="48" cy="72" r="3.2" fill="#41d2b3"/>
+ <text id="syn-drive" x="58" y="76" font-size="12.5" fill="#89e7cb" font-weight="650">RUNNING</text>
+ <path d="M119 84V111l42 14V164" stroke="#577381" stroke-dasharray="3 4" fill="none"/>
+ <rect x="224" y="94" width="132" height="31" rx="4" fill="#1c303c" stroke="#445f6f"/>
+ <text x="233" y="106" font-size="10.7" fill="#9bb2bf">PART SENSOR · DI2</text>
+ <text id="syn-sensor" x="233" y="119" font-size="11.5" fill="#91a9b7" font-weight="650">CLEAR</text>
+ <path d="M356 110h24v18" stroke="#77909c" stroke-dasharray="3 3" fill="none"/>
+ <rect x="564" y="45" width="140" height="41" rx="5" fill="#1b2f3b" stroke="#405d6a"/>
+ <text x="575" y="60" font-size="10.8" fill="#a4b9c5">STATION RELAY · RLY1</text>
+ <circle id="syn-relay-dot" cx="577" cy="73" r="3.2" fill="#6d8795"/>
+ <text id="syn-relay" x="587" y="77" font-size="12.5" fill="#a6bbc6" font-weight="650">OFF</text>
+ <path d="M564 72H557V90H483" stroke="#577381" stroke-dasharray="3 4" fill="none"/>
+ <path d="M47 118H191" stroke="#57717c" stroke-width="1.5" stroke-dasharray="4 4"/>
+ <path id="travel-arrow" d="M186 113 194 118 186 123" stroke="#41d2b3" stroke-width="1.8" fill="none"/>
+ <text id="travel-label" x="47" y="112" font-size="11" fill="#8da6b5">MATERIAL FLOW</text>
+ <text x="37" y="265" font-size="11" fill="#9fb5c1">M1 · Virtual drive motor</text>
+ <text x="350" y="265" font-size="11" fill="#9fb5c1">Virtual actuator · illustrative</text>
+ <text id="syn-count" x="702" y="265" font-size="11.5" text-anchor="end" fill="#bbd0d9">Cycles: 0</text>
+</g>
+</svg>
+</div>
+<div class="cell-status"><div><span class="cell-label">DO1 · Conveyor</span><strong id="cell-conveyor" class="active-cell">Running</strong></div><div><span class="cell-label">DO2 · Workstation</span><strong id="cell-station">Standby</strong></div><div><span class="cell-label">RELAY1 · Actuator</span><strong id="cell-relay">Retracted</strong></div><div><span class="cell-label">RELAY2 · Alarm</span><strong id="cell-alarm">Normal</strong></div></div>
+<div class="steps"><div class="step active" id="step-0">Convey</div><div class="step" id="step-1">Detect &amp; hold</div><div class="step" id="step-2">Actuate</div></div><div class="timer-head"><span>Station on-delay · TON0</span><b id="timer">0.0 / 2.0 s</b></div><div class="rail" role="progressbar" id="timer-progress" aria-label="Station delay" aria-valuemin="0" aria-valuemax="2" aria-valuenow="0"><div id="timer-fill" class="rail-fill"></div></div><p class="process-note" id="process-note">Waiting for object detection. Conveyor enabled.</p></div></section><section class="panel" id="sensor-monitor"><div class="panel-head"><h2>Sensor Monitoring</h2><span class="small-label">Simulated readings</span></div><div class="panel-content sensors"><div class="sensor"><div class="name">AI1 · Analog input</div><div class="sensor-value" id="analog-value">1.84 <span>V</span></div><small>Example ADC voltage</small><svg class="trend" viewBox="0 0 150 46" preserveAspectRatio="none" aria-label="Simulated analog voltage trend"><path class="gridline" d="M0 12H150 M0 34H150"/><path class="area" id="analog-area" d=""/><path id="analog-line" d=""/></svg><div class="trend-caption"><span>60 s</span><span>Now</span></div></div><div class="sensor"><div class="name">TEMP · DS18B20</div><div class="sensor-value" id="temp-value">28.6 <span>°C</span></div><small>Example temperature</small><svg class="trend" viewBox="0 0 150 46" preserveAspectRatio="none" aria-label="Simulated temperature trend"><path class="gridline" d="M0 12H150 M0 34H150"/><path class="area" id="temp-area" d=""/><path id="temp-line" d=""/></svg><div class="trend-caption"><span>60 s</span><span>Now</span></div></div></div></section><section class="panel" id="network"><div class="panel-head"><h2>Network Access</h2><button id="network-button" style="font-size:12px;padding:4px 9px">Configure</button></div><div class="panel-content network-grid"><span>Connection</span><b class="net-off">Not connected</b><span>Interface</span><b>Wi-Fi (planned)</b><span>Device address</span><b id="device-address">—</b><span>Communication</span><b>HTTP API (planned)</b><span>Data source</span><b>Local simulation</b></div></section></div><div class="column io-column"><section class="panel section-focus" id="io-monitor"><div class="panel-head"><h2>Input / Output Monitor</h2><span class="small-label">Controller 01 · 9 digital channels</span></div><div class="panel-content"><div class="io-head"><span>Tag</span><span>Signal</span><span>State</span><span style="text-align:right">Control</span></div><div class="io-section">DIGITAL INPUTS</div><div id="input-rows"></div><div class="io-section" style="margin-top:5px">DIGITAL OUTPUTS</div><div id="output-rows"></div><div class="io-section" style="margin-top:5px">RELAY OUTPUTS</div><div id="relay-rows"></div></div><div class="panel-note">Input switches control virtual signals only. Outputs follow the ladder logic.</div></section><section class="panel section-focus" id="event-log"><div class="panel-head"><h2>Event Log</h2><button id="clear-log" style="font-size:12px;padding:4px 9px">Clear log</button></div><div class="panel-content logs" id="logs" aria-live="polite"></div></section></div></div>
+<footer class="footer"><span>ESP32 Industrial Automation Controller &nbsp;·&nbsp; Nipun Sanjana</span><span>Engineering prototype · Animated simulation · No live hardware data</span></footer>
+</main></div></div>
+<div class="modal" id="network-modal" hidden role="dialog" aria-modal="true" aria-labelledby="network-title"><div class="dialog"><div class="dialog-title"><h2 id="network-title">Network Configuration</h2><button id="close-modal" aria-label="Close network settings">✕</button></div><p>Configure a future device endpoint for the UI concept. These settings are stored in your browser only; this preview does not connect to an ESP32.</p><label for="ip">Planned device address</label><input id="ip" placeholder="e.g. http://192.168.1.50" inputmode="url"><label for="network-mode">Interface</label><select id="network-mode"><option>Wi-Fi (planned)</option></select><div class="actions"><button id="cancel-network">Cancel</button><button class="primary" id="save-network">Save preview settings</button></div></div></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const inputs=[['DI1','RUN','Run command'],['DI2','PART','Object detection'],['DI3','READY','Station ready'],['DI4','INHIBIT','Stop / inhibit']];
+const digital=[['DO1','CONVEYOR','Conveyor command'],['DO2','STATION','Workstation command'],['DO3','STATUS','System enable']];
+const relays=[['RLY1','RELAY1','Delayed station output'],['RLY2','RELAY2','Inhibit alarm']];
+let vals=[true,false,true,false], outs=[true,false,true,false,false], timerStart=null, events=[], playing=false, previousProcess='';
+let simTime=0,lastTick=performance.now(),paused=false,cycle=null,cycleCount=0,partX=68,beltDistance=0,motorAngle=0,headOffset=0,lastRender=0;
+function safe(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function event(title,detail,warning=false){const stamp=new Date().toLocaleTimeString('en-GB',{hour12:false});events.unshift({stamp,title,detail,warning});events=events.slice(0,4);renderLog()}
+function renderLog(){$('logs').innerHTML=events.length?events.map(e=>`<div class="log"><time>${safe(e.stamp)}</time><span class="dot ${e.warning?'amber':'teal'}"></span><div><strong>${safe(e.title)}</strong><span class="log-detail">${safe(e.detail)}</span></div></div>`).join(''):'<div style="color:var(--muted);font-size:12px">No events recorded.</div>'}
+function row(x,i,type){const isInput=type==='input';return `<div class="io-row"><span class="channel">${x[0]}</span><div><div class="signal-name">${isInput?x[0]+'_'+x[1]:type==='digital'?x[0]+'_'+x[1]:x[1]}</div><div class="desc">${x[2]}</div></div><span class="state" id="${type}-state-${i}"><i class="dot"></i><span>OFF</span></span>${isInput?`<button class="switch" role="switch" aria-label="Toggle ${x[0]} ${x[2]}" aria-checked="false" data-input="${i}"></button>`:`<span class="out-type">${type==='digital'?'LOGIC':'RELAY'}</span>`}</div>`}
+$('input-rows').innerHTML=inputs.map((x,i)=>row(x,i,'input')).join('');$('output-rows').innerHTML=digital.map((x,i)=>row(x,i,'digital')).join('');$('relay-rows').innerHTML=relays.map((x,i)=>row(x,i,'relay')).join('');
+function updateState(id,val,alarm=false){const s=$(id);s.className='state'+(val?(alarm?' alarm':' on'):'');s.lastElementChild.textContent=val?'ON':'OFF'}
+function compute(now=simTime){let [run,part,ready,inhibit]=vals;let conveyor=run&&ready&&!inhibit&&!part,station=run&&ready&&!inhibit&&part,status=run&&!inhibit;if(station){if(timerStart===null)timerStart=now}else timerStart=null;let elapsed=timerStart===null?0:Math.min(2,(now-timerStart)/1000);let result=[conveyor,station,status,station&&elapsed>=2,inhibit];let prior=outs;outs=result;return {elapsed,prior}}
+function render(logChanges=true){let {elapsed,prior}=compute();vals.forEach((v,i)=>{updateState('input-state-'+i,v,i===3);document.querySelector(`[data-input="${i}"]`).setAttribute('aria-checked',v)});outs.slice(0,3).forEach((v,i)=>updateState('digital-state-'+i,v));outs.slice(3).forEach((v,i)=>updateState('relay-state-'+i,v,i===1));$('di-count').textContent=vals.filter(Boolean).length;$('do-count').textContent=outs.slice(0,3).filter(Boolean).length;$('relay-count').textContent=outs.slice(3).filter(Boolean).length;
+let status=vals[3]?'INHIBITED':!vals[0]?'STOPPED':!vals[2]?'WAITING':'RUNNING';$('metric-state').textContent=status;$('metric-state').className='metric-value '+(status==='RUNNING'?'accent':'warning');$('metric-dot').className='dot '+(status==='RUNNING'?'teal':'amber');$('metric-state-desc').textContent=status==='RUNNING'?'Logic simulation active':status==='INHIBITED'?'Process inhibit asserted':status==='WAITING'?'Station not ready':'Run command inactive';
+let state=vals[3]?'Process inhibited':outs[3]?'Station relay active':outs[1]?'Workstation active':outs[0]?'Conveyor running':!vals[2]?'Waiting for station':'System stopped';$('process-state').textContent=state;$('process-dot').className='dot '+(outs[0]||outs[1]?'teal':'amber');$('process-note').textContent=vals[3]?'Conveyor and workstation disabled. Alarm relay enabled.':outs[3]?'On-delay reached. Station relay energized.':outs[1]?'Object detected. Station output enabled; timer counting.':outs[0]?(playing?'Conveyor enabled. Workpiece in transit.':'Conveyor enabled. Start a demo cycle or toggle DI2.'):!vals[2]?'Waiting for the station ready signal.':'Enable the run command to start the process.';
+for(let i=0;i<3;i++)$('step-'+i).className='step';if(outs[0])$('step-0').className='step active';if(outs[1]){$('step-0').className='step complete';$('step-1').className=outs[3]?'step complete':'step active';if(outs[3])$('step-2').className='step active'}
+$('timer').textContent=elapsed.toFixed(1)+' / 2.0 s';$('timer-fill').style.width=(elapsed/2*100)+'%';$('timer-progress').setAttribute('aria-valuenow',elapsed.toFixed(1));if(logChanges && previousProcess!==state){event(state,vals[3]?'Simulated inhibit input is active.':'Virtual ladder outputs updated.',vals[3]);}if(logChanges&&!prior[3]&&outs[3])event('TON0 elapsed','2-second virtual station relay delay completed.');previousProcess=state;renderSynoptic()}
+function text(id,value,color){let el=$(id);el.textContent=value;if(color)el.setAttribute('fill',color)}
+const green='#41d2b3',mutedLamp='#6d8795',amber='#e9b666',red='#f18686';
+function lamp(id,value){$(id).setAttribute('fill',value)}
+function cell(id,label,isActive,isWarning=false){let n=$(id);n.textContent=label;n.className=isWarning?'warning-cell':isActive?'active-cell':''}
+function renderSynoptic(){
+ const drive=outs[0],station=outs[1],relay=outs[3],alarm=outs[4],part=vals[1];
+ text('syn-drive',drive?'RUNNING':'STOPPED',drive?'#89e7cb':'#a6bbc6');
+ lamp('syn-drive-dot',drive?green:mutedLamp);lamp('motor-lamp',drive?green:mutedLamp);
+ $('belt-active-line').setAttribute('stroke',drive?green:'#6e8795');
+ $('travel-arrow').setAttribute('stroke',drive?green:'#6e8795');
+ text('syn-sensor',part?'DETECTED':'CLEAR',part?green:'#91a9b7');
+ lamp('sensor-lamp',part?green:mutedLamp);$('sensor-beam').setAttribute('stroke',part?green:'#6c8794');
+ text('syn-relay',relay?'ENERGIZED':'OFF',relay?green:'#a6bbc6');lamp('syn-relay-dot',relay?green:mutedLamp);
+ $('station-housing').setAttribute('stroke',station?green:'#92a9b6');
+ lamp('tower-green',outs[2]&&!alarm&&!station?green:'#24554b');lamp('tower-amber',station?amber:'#524c3b');lamp('tower-red',alarm?red:'#543c40');
+ text('syn-count','Cycles: '+cycleCount);
+ cell('cell-conveyor',drive?'Running':'Stopped',drive);
+ cell('cell-station',station?'Active':'Standby',station);
+ cell('cell-relay',relay?'Extended':'Retracted',relay);
+ cell('cell-alarm',alarm?'Inhibit active':'Normal',!alarm,alarm);
+ $('sequence-mode').textContent=paused?'PAUSED':playing?'AUTO DEMO':'MANUAL INPUTS';
+ $('scenario').disabled=playing||!drive;$('scenario').title=playing?'Virtual cycle in progress':drive?'Start one virtual workpiece cycle':'Requires run, ready, no detected part and no inhibit';
+}
+function drawMotion(){
+ $('belt-motion').setAttribute('transform','translate('+(beltDistance%20).toFixed(2)+' 0)');
+ $('motor-rotor').setAttribute('transform','rotate('+motorAngle.toFixed(2)+' 122 223)');
+ $('workpiece').setAttribute('transform','translate('+partX.toFixed(2)+' 0)');
+ $('actuator-head').setAttribute('transform','translate(0 '+headOffset.toFixed(2)+')');
+ $('workpiece-mark').setAttribute('fill',cycle&&cycle.phase==='outfeed'?'#306d5c':'#59492e');
+}
+function setPaused(value){
+ paused=value;$('pause-demo').setAttribute('aria-pressed',String(paused));$('pause-label').textContent=paused?'Resume demo':'Pause demo';$('pause-demo').classList.toggle('primary',paused);$('pause-demo').querySelector('.pause-icon').textContent=paused?'▶':'Ⅱ';
+ $('sequence-mode').textContent=paused?'PAUSED':playing?'AUTO DEMO':'MANUAL INPUTS';
+ lastTick=performance.now();
+}
+function cancelScenario(){
+ cycle=null;playing=false;$('scenario').innerHTML='<svg class="svg-icon"><use href="#play"/></svg>Simulate cycle';$('scenario').disabled=false;
+}
+function reset(){
+ cancelScenario();setPaused(false);vals=[true,false,true,false];timerStart=null;simTime=0;lastRender=0;lastTick=performance.now();partX=68;beltDistance=0;motorAngle=0;headOffset=0;cycleCount=0;events=[];
+ event('Demo initialized','Virtual controller ready; no hardware connected.');event('Run command enabled','DI1 RUN and DI3 READY set to ON.');render(false);drawMotion();
+}
+$('input-rows').addEventListener('click',e=>{
+ const b=e.target.closest('[data-input]');if(!b)return;cancelScenario();let i=Number(b.dataset.input);vals[i]=!vals[i];
+ if(i===1)partX=vals[1]?444:68;event(inputs[i][0]+' '+inputs[i][1]+' '+(vals[i]?'ON':'OFF'),'Simulated digital input changed.',i===3&&vals[i]);render();if(paused)headOffset=outs[3]?12:0;drawMotion();
+});
+$('reset').onclick=reset;$('clear-log').onclick=()=>{events=[];renderLog()};
+$('pause-demo').onclick=()=>setPaused(!paused);
+$('scenario').onclick=()=>{
+ if(playing||!outs[0])return;
+ // Start only with run and ready asserted, no part detected or inhibit.
+ timerStart=null;partX=68;setPaused(false);playing=true;cycle={phase:'infeed',start:simTime};$('scenario').disabled=true;$('scenario').textContent='Cycle in progress…';
+ event('Cycle started','Virtual part released from infeed.');render();drawMotion();
+};
+function advance(now){
+ const realDelta=Math.max(0,Math.min(100,now-lastTick));lastTick=now;
+ if(!paused){
+  simTime+=realDelta;
+  if(cycle){
+   let elapsed=simTime-cycle.start;
+   if(cycle.phase==='infeed'){
+    partX=68+(444-68)*Math.min(1,elapsed/3000);
+    if(elapsed>=3000){partX=444;vals[1]=true;cycle={phase:'process',start:simTime};event('Part detected','DI2 PART set to ON; drive stopped.');render()}
+   }else if(cycle.phase==='process'){
+    partX=444;
+    if(elapsed>=4200){vals[1]=false;cycle={phase:'outfeed',start:simTime};event('Virtual station completed','Simulated part released; DI2 cleared.');render()}
+   }else if(cycle.phase==='outfeed'){
+    partX=444+(676-444)*Math.min(1,elapsed/2100);
+    if(elapsed>=2100){cycleCount++;cancelScenario();partX=68;event('Cycle completed','Virtual part reached the outfeed.');render()}
+   }
+  }
+  if(outs[0]){beltDistance+=realDelta*.1;motorAngle=(motorAngle+realDelta*.20)%360}
+  const goal=outs[3]?12:0;headOffset+=(goal-headOffset)*Math.min(1,realDelta/120);
+  if(Math.abs(goal-headOffset)<.02)headOffset=goal;
+  if(simTime-lastRender>=75){render();lastRender=simTime}
+  drawMotion();
+ }
+ requestAnimationFrame(advance);
+}
+requestAnimationFrame(advance);
+
+let analog=[1.64,1.68,1.66,1.73,1.72,1.78,1.76,1.82,1.8,1.75,1.8,1.79,1.86,1.84,1.89,1.85,1.84,1.87,1.81,1.84];let temp=[27.9,28,28.1,28,28.1,28.2,28.2,28.1,28.2,28.3,28.2,28.3,28.4,28.3,28.4,28.4,28.5,28.4,28.5,28.6];function trend(values,id,min,max){let points=values.map((v,i)=>[(i/(values.length-1)*150).toFixed(2),(40-(v-min)/(max-min)*33).toFixed(2)]);let line='M'+points.map(p=>p.join(' ')).join(' L');$(id+'-line').setAttribute('d',line);$(id+'-area').setAttribute('d',line+' L150 46 L0 46 Z')}function sensorRender(){trend(analog,'analog',1.5,2.1);trend(temp,'temp',27.6,29);$('analog-value').innerHTML=analog.at(-1).toFixed(2)+' <span>V</span>';$('temp-value').innerHTML=temp.at(-1).toFixed(1)+' <span>°C</span>'}sensorRender();
+let frame=0;setInterval(()=>{if(paused)return;frame++;analog.push(1.82+.065*Math.sin(frame*.77)+.03*Math.cos(frame*1.35));analog.shift();temp.push(28.5+.17*Math.sin(frame*.34));temp.shift();sensorRender()},3000);
+const modal=$('network-modal');function getAddress(){try{return localStorage.getItem('esp32-preview-endpoint')||''}catch{return ''}}function setAddress(v){$('device-address').textContent=v||'—'}setAddress(getAddress());let lastFocus;function openNetwork(){lastFocus=document.activeElement;$('ip').value=getAddress();modal.hidden=false;$('ip').focus()}function closeNetwork(){modal.hidden=true;lastFocus?.focus()}$('network-button').onclick=openNetwork;$('nav-network').onclick=openNetwork;$('close-modal').onclick=closeNetwork;$('cancel-network').onclick=closeNetwork;modal.addEventListener('click',e=>{if(e.target===modal)closeNetwork()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)closeNetwork();if(e.key==='Tab'&&!modal.hidden){let f=modal.querySelectorAll('button,input,select');let first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});$('save-network').onclick=()=>{let val=$('ip').value.trim();if(val){try{let parsed=new URL(val);if(!['http:','https:'].includes(parsed.protocol))throw Error()}catch{$('ip').setCustomValidity('Enter a valid http:// or https:// address.');$('ip').reportValidity();return}}$('ip').setCustomValidity('');try{localStorage.setItem('esp32-preview-endpoint',val)}catch{}setAddress(val);event('Preview network settings saved','No device connection attempted.');closeNetwork()};$('ip').addEventListener('input',()=> $('ip').setCustomValidity(''));
+$('present').onclick=()=>{document.body.classList.toggle('presentation');$('present').setAttribute('aria-pressed',document.body.classList.contains('presentation'));};document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('.nav a').forEach(x=>x.classList.remove('active'));a.classList.add('active')}));reset();
+</script>
+</body>
+</html>

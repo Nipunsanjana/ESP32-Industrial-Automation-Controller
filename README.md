@@ -2,11 +2,11 @@
 
 **Nipun Sanjana · Hardware Rev. 1.0 · Embedded Systems / PCB Design / Industrial Automation**
 
-A custom 24 V DC industrial-style control carrier designed in KiCad, accompanied by an Arduino C++ reference firmware and an IEC 61131-3 Ladder Diagram demonstration in OpenPLC.
+A custom 24 V DC industrial-style control carrier designed in KiCad, accompanied by Arduino C++ reference firmware, a Ladder Diagram demonstration in OpenPLC, and an interactive browser-based SCADA/HMI prototype for a virtual conveyor and workstation.
 
 ![KiCad CAD render of the ESP32 Industrial Automation Controller](assets/pcb-render.jpg)
 
-*Figure 1 — KiCad 3D assembly visualization; not a photograph of a fabricated PCB.*
+*Figure 1 — Updated KiCad 3D assembly visualization with detailed ESP32 and OLED models. CAD render only; the physical board has not been fabricated and tested.*
 
 ## Project overview
 
@@ -21,14 +21,28 @@ A custom 24 V DC industrial-style control carrier designed in KiCad, accompanied
 | Temperature | DS18B20-compatible 1-Wire port |
 | Local display | 0.96-inch 128 × 64 I²C OLED |
 | PCB tool | KiCad 8, two copper layers and GND plane |
+| Web interface | Standalone, interactive SCADA/HMI simulation; hardware network integration planned |
 
 ## Engineering documentation
 
 - [Engineering Design Report (PDF, 8 pages)](docs/ESP32_Industrial_Automation_Controller_Design_Report.pdf) — system architecture, circuit design rationale, PCB layout, firmware, ladder programming, simulation evidence and schematic.
 - [Arduino reference firmware](firmware/IndustrialController/IndustrialController.ino)
+- [Interactive SCADA/HMI prototype (HTML)](web/ESP32_Industrial_Control_Dashboard.html) — download and open locally in a browser.
 - [PLC implementation and GPIO migration guide](docs/LADDER.md)
 - [Electrical commissioning and design limits](docs/COMMISSIONING.md)
 - [Host control-logic tests](tests/test_logic.cpp)
+
+## PCB layout and copper layers
+
+The copper-layer views are exported from the saved PCB geometry using consistent scale and orientation. Colours identify layers for presentation; they do not represent the physical board finish.
+
+### Front copper — F.Cu
+
+![Front copper routing](assets/Front_Copper.png)
+
+### Back copper — B.Cu
+
+![Back copper routing and ground plane](assets/Back_Copper.png)
 
 ## Hardware and firmware architecture
 
@@ -67,6 +81,31 @@ The OpenPLC Simulator demonstration implements conveyor/workstation selection, r
 
 The OpenPLC screenshots are software simulation evidence, not bench measurements. The Ladder Diagram project source can be added separately when exported from the editor. ESP32 PLC target installation, runtime deployment, raw-input polarity normalization, and OLED/temperature integration are pending. The Arduino sketch does not execute Ladder Diagram programs.
 
+## Web Interface & Network Access
+
+A standalone SCADA/HMI-style dashboard demonstrates how the controller could monitor and supervise a virtual industrial process cell. The animated conveyor and workstation are driven by the same Boolean relationships and on-delay timing used in the Ladder Diagram demonstration.
+
+![Animated conveyor and workstation SCADA dashboard with the delayed station relay energized](assets/scada-dashboard.webp)
+
+*Figure 4 — Browser simulation paused in the part-detected state. The workstation command and delayed relay are active, while the conveyor command is OFF. This is simulated evidence, not data from the physical ESP32.*
+
+### Functional prototype
+
+- Live virtual I/O status for 4 digital inputs, 3 digital outputs and 2 relay outputs.
+- Animated conveyor, workpiece, object-detection sensor, station actuator and status tower.
+- Two-second TON station delay, automatic demo cycle, cycle counter, pause/resume and event log.
+- Example analog-voltage and DS18B20 temperature trends.
+- Planned HTTP device-endpoint settings stored locally in the browser.
+
+### Run the dashboard
+
+1. Download [ESP32_Industrial_Control_Dashboard.html](web/ESP32_Industrial_Control_Dashboard.html) from the repository.
+2. Open the downloaded HTML file in a modern browser. No additional libraries or internet connection are needed.
+3. Select **Simulate cycle** to visualize the process, or toggle the virtual digital inputs. **Pause demo** freezes the demonstration for inspection.
+4. Confirm that the process inhibition condition stops the virtual conveyor and station commands and activates the alarm relay indication.
+
+**Integration status:** This interface is a browser-only simulation with illustrative sensor readings and actuator motion. Real ESP32 Wi-Fi connectivity, HTTP API implementation, authentication, network communication and end-to-end hardware control remain planned. No commands are transmitted to physical hardware.
+
 ## Firmware quick start
 
 **Prerequisites:** Arduino IDE with the Espressif ESP32 board package; Adafruit SSD1306, Adafruit GFX, OneWire and DallasTemperature libraries.
@@ -93,6 +132,8 @@ The included GitHub Actions workflow is intended to compile the ESP32 sketch and
 | Schematic, PCB layout and 3D rendering | Documented |
 | Reference firmware control-logic tests | Passed on host |
 | Ladder Diagram program and simulator screenshot | Demonstrated in software |
+| Browser SCADA/HMI cycle, timer and alarm simulation | Demonstrated in software |
+| ESP32 Web API and network integration | Planned |
 | ESP32 target compile and upload | Pending |
 | PCB assembly, electrical and thermal testing | Pending |
 | OpenPLC firmware deployment on the ESP32 | Pending |
