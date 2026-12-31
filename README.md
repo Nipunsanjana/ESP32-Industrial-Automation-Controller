@@ -25,7 +25,7 @@ A custom 24 V DC industrial-style control carrier designed in KiCad, accompanied
 
 ## Engineering documentation
 
-- [Engineering Design Report (PDF, 8 pages)](docs/ESP32_Industrial_Automation_Controller_Design_Report.pdf) — system architecture, circuit design rationale, PCB layout, firmware, ladder programming, simulation evidence and schematic.
+- [Engineering Design Report (PDF, 10 pages)](docs/ESP32_Industrial_Automation_Controller_Design_Report.pdf) — system architecture, circuit design rationale, front and back copper routing, firmware, ladder programming, SCADA/HMI simulation evidence and schematic.
 - [Arduino reference firmware](firmware/IndustrialController/IndustrialController.ino)
 - [Interactive SCADA/HMI prototype (HTML)](web/ESP32_Industrial_Control_Dashboard.html) — download and open locally in a browser.
 - [PLC implementation and GPIO migration guide](docs/LADDER.md)
