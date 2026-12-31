@@ -67,6 +67,20 @@ flowchart LR
 
 ## PLC Ladder Logic demonstration
 
+### About OpenPLC Editor
+
+[OpenPLC Editor](https://autonomylogic.com/products/openplc) is a free, open-source programming environment for programmable logic controllers (PLCs). It supports industrial automation programming using IEC 61131-3 languages, including Ladder Diagram (LD), Structured Text (ST) and Function Block Diagram (FBD). Its built-in simulator and debugger enable engineers to develop, observe and test control logic before deploying it to physical hardware.
+
+**Official resources**
+
+- [Download OpenPLC Editor — Windows, macOS or Linux](https://autonomylogic.com/products/openplc)
+- [OpenPLC Editor documentation](https://edge.autonomylogic.com/docs/openplc-editor/installation/)
+- [OpenPLC Editor source code on GitHub](https://github.com/Autonomy-Logic/openplc-editor)
+
+### Project-specific control strategy
+
+OpenPLC Editor was used in this project to develop and simulate the PLC control strategy independently of the ESP32 hardware. The demonstration provides a foundation for future PLC runtime deployment and verified GPIO mapping.
+
 The OpenPLC Simulator demonstration implements conveyor/workstation selection, run-enable status, a 2-second TON delay, and an inhibit alarm. It exercises four simulated Boolean inputs and five commanded outputs.
 
 ![Five-rung Ladder Diagram authored in OpenPLC Editor](assets/ladder-program.png)
